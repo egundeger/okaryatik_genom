@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eukariyotik Genom - Tıbbi Biyoloji ve Genetik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="welcome-screen">
+        <div class="welcome-content">
+            <h1>Eukariyotik Genom</h1>
+            <h2>Tıbbi Biyoloji ve Genetik Dersi</h2>
+            <p>Bu derste eukariyotik genomun fiziksel, bilgisel ve fonksiyonel organizasyonunu öğreneceğiz.</p>
+            <button class="btn btn--primary btn--lg" onclick="startPresentation()">Sunuma Başla</button>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" class="main-app hidden">
+        <!-- Navigation Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3>İçindekiler</h3>
+            </div>
+            <ul class="nav-list">
+                <li><a href="#" onclick="goToSlide(1)" data-slide="1">Giriş</a></li>
+                <li><a href="#" onclick="goToSlide(2)" data-slide="2">Genom Nedir?</a></li>
+                <li><a href="#" onclick="goToSlide(3)" data-slide="3">DNA Yapı Taşları</a></li>
+                <li><a href="#" onclick="goToSlide(4)" data-slide="4">DNA Paketlenmesi</a></li>
+                <li><a href="#" onclick="goToSlide(5)" data-slide="5">Histonlar</a></li>
+                <li><a href="#" onclick="goToSlide(6)" data-slide="6">Nukleozom Yapısı</a></li>
+                <li><a href="#" onclick="goToSlide(7)" data-slide="7">Kromatin Çeşitleri</a></li>
+                <li><a href="#" onclick="goToSlide(8)" data-slide="8">Kromozom Yapısı</a></li>
+                <li><a href="#" onclick="goToSlide(9)" data-slide="9">Bilgisel Organizasyon</a></li>
+                <li><a href="#" onclick="goToSlide(10)" data-slide="10">Tekrarlayan Diziler</a></li>
+                <li><a href="#" onclick="goToSlide(11)" data-slide="11">Farmakogenomik &amp; Genom</a></li>
+                <li><a href="#" onclick="goToSlide(12)" data-slide="12">Epigenetik &amp; İlaç Geliştirme</a></li>
+                <li><a href="#" onclick="goToSlide(13)" data-slide="13">DNA Metilasyonu &amp; İlaçlar</a></li>
+                <li><a href="#" onclick="goToSlide(14)" data-slide="14">Histon Modifikasyonları &amp; Tedavi</a></li>
+                <li><a href="#" onclick="goToSlide(15)" data-slide="15">Kromatin Hedefli Tedaviler</a></li>
+                <li><a href="#" onclick="goToSlide(16)" data-slide="16">Farmakogenomik Testler</a></li>
+                <li><a href="#" onclick="goToSlide(17)" data-slide="17">Klinik Uygulamalar</a></li>
+                <li><a href="#" onclick="goToSlide(18)" data-slide="18">Kombinasyon Tedavileri</a></li>
+                <li><a href="#" onclick="goToSlide(19)" data-slide="19">Gelecek Perspektifler</a></li>
+                <li><a href="#" onclick="goToSlide(20)" data-slide="20">Eczacı Rolü &amp; Sorumluluklar</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Slide 1: Giriş -->
+            <div class="slide active" id="slide-1">
+                <div class="slide-header">
+                    <h1>Eukariyotik Genom</h1>
+                    <h2>Tıbbi Biyoloji ve Genetik Dersi</h2>
+                </div>
+                <div class="slide-content">
+                    <p class="slide-subtitle">Bu derste eukariyotik genomun fiziksel, bilgisel ve fonksiyonel organizasyonunu öğreneceğiz.</p>
+                    <div class="learning-objectives">
+                        <h3>Öğrenme Hedefleri:</h3>
+                        <ul>
+                            <li>Eukariyotik genomun organizasyonunu anlamak</li>
+                            <li>DNA paketlenmesi mekanizmalarını öğrenmek</li>
+                            <li>Epigenetik süreçleri kavramak</li>
+                            <li>Kromatin yapısını ve işlevlerini bilmek</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Genom Nedir? -->
+            <div class="slide" id="slide-2">
+                <div class="slide-header">
+                    <h1>Genom Nedir?</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="interactive-cards">
+                        <div class="card interactive-card" onclick="flipCard(this)">
+                            <div class="card-inner">
+                                <div class="card-front">
+                                    <h3>Genom Tanımı</h3>
+                                    <p>Tıkla ve öğren!</p>
+                                </div>
+                                <div class="card-back">
+                                    <p>Genom: Bir organizmadaki tüm genetik bilginin toplamı</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card interactive-card" onclick="flipCard(this)">
+                            <div class="card-inner">
+                                <div class="card-front">
+                                    <h3>İnsan Genomu</h3>
+                                    <p>Tıkla ve öğren!</p>
+                                </div>
+                                <div class="card-back">
+                                    <p>~3 × 10⁹ baz çifti<br>23 kromozom<br>20.000-25.000 gen</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card interactive-card" onclick="flipCard(this)">
+                            <div class="card-inner">
+                                <div class="card-front">
+                                    <h3>DNA Lokalizasyonu</h3>
+                                    <p>Tıkla ve öğren!</p>
+                                </div>
+                                <div class="card-back">
+                                    <p>Çekirdek DNA + Mitokondriyal DNA</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: DNA Yapı Taşları -->
+            <div class="slide" id="slide-3">
+                <div class="slide-header">
+                    <h1>DNA Yapı Taşları</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="content-with-image">
+                        <div class="content-text">
+                            <div class="base-pairs">
+                                <h3>4 Baz:</h3>
+                                <div class="base-grid">
+                                    <div class="base adenin" onclick="highlightBase('adenin')">A - Adenin</div>
+                                    <div class="base guanin" onclick="highlightBase('guanin')">G - Guanin</div>
+                                    <div class="base sitozin" onclick="highlightBase('sitozin')">C - Sitozin</div>
+                                    <div class="base timin" onclick="highlightBase('timin')">T - Timin</div>
+                                </div>
+                            </div>
+                            <div class="base-categories">
+                                <div class="category">
+                                    <h4>Pürinler:</h4>
+                                    <p>Adenin (A) ve Guanin (G)</p>
+                                </div>
+                                <div class="category">
+                                    <h4>Primidinler:</h4>
+                                    <p>Sitozin (C) ve Timin (T)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="content-image">
+                            <img src="https://pplx-res.cloudinary.com/image/upload/v1754749146/pplx_project_search_images/af24f6f25ac82ce0eaa828878a8c4ee3fee18077.png" alt="DNA çift sarmal yapısı" class="slide-image">
+                            <p class="image-caption">DNA çift sarmal yapısı ve Watson-Crick baz çiftlenmesi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: DNA Paketlenmesi -->
+            <div class="slide" id="slide-4">
+                <div class="slide-header">
+                    <h1>DNA Paketlenmesi</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="content-with-image">
+                        <div class="content-text">
+                            <div class="packaging-facts">
+                                <div class="fact-item">
+                                    <h3>Problem:</h3>
+                                    <p>İnsan hücresinde <strong>1 metreden fazla DNA</strong></p>
+                                </div>
+                                <div class="fact-item">
+                                    <h3>Çözüm:</h3>
+                                    <p><strong>6 μm</strong> çapındaki çekirdeğe sığmalı</p>
+                                </div>
+                                <div class="fact-item">
+                                    <h3>Sonuç:</h3>
+                                    <p><strong>50.000 kat</strong> sıkıştırma gerekir</p>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/2da854a8ab04f8afb52e29d198988872/66abb11e-ff5a-41e7-a140-ab5ee53d7075/6f8afbcd.png" alt="DNA paketlenme seviyeleri" class="slide-image">
+                            </div>
+                        </div>
+                        <div class="content-image">
+                            <img src="https://pplx-res.cloudinary.com/image/upload/v1756168573/pplx_project_search_images/faa49fd8430f0ab4ecd5455bb06cba7af75b9217.png" alt="DNA paketlenmesi" class="slide-image">
+                            <p class="image-caption">Hiyerarşik DNA paketlenme seviyeleri</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Histonlar -->
+            <div class="slide" id="slide-5">
+                <div class="slide-header">
+                    <h1>Histonlar</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="histone-info">
+                        <div class="histone-properties">
+                            <h3>Histon Özellikleri:</h3>
+                            <ul>
+                                <li><strong>Küçük, bazik proteinler</strong></li>
+                                <li><strong>Arjinin ve lizin</strong> açısından zengin</li>
+                                <li>DNA'nın <strong>negatif yükü</strong> ile etkileşim</li>
+                                <li><strong>Kromatin oluşumu</strong> için gerekli</li>
+                            </ul>
+                        </div>
+                        <div class="histone-animation" onclick="animateHistone()">
+                            <div class="histone-dna-model">
+                                <div class="dna-strand">DNA (-)</div>
+                                <div class="histone-core">Histon (+)</div>
+                                <div class="interaction-arrow">⟷</div>
+                            </div>
+                            <p class="animation-caption">Tıklayarak histon-DNA etkileşimini gör</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Nukleozom Yapısı -->
+            <div class="slide" id="slide-6">
+                <div class="slide-header">
+                    <h1>Nukleozom Yapısı</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="nucleosome-structure">
+                        <div class="nucleosome-components">
+                            <h3>Nukleozom Bileşenleri:</h3>
+                            <div class="component-grid">
+                                <div class="component-item" onclick="highlightComponent('core')">
+                                    <h4>Çekirdek Histonlar</h4>
+                                    <p>8 histon proteini (H2A, H2B, H3, H4 x2)</p>
+                                </div>
+                                <div class="component-item" onclick="highlightComponent('dna')">
+                                    <h4>DNA Sarılması</h4>
+                                    <p>146 baz çifti DNA sarılır</p>
+                                </div>
+                                <div class="component-item" onclick="highlightComponent('linker')">
+                                    <h4>Bağlantı Histonu</h4>
+                                    <p>H1 histonu: bağlantı histonu</p>
+                                </div>
+                                <div class="component-item" onclick="highlightComponent('structure')">
+                                    <h4>Genel Yapı</h4>
+                                    <p>'Boncuk-ip' yapısı oluşturur</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Kromatin Çeşitleri -->
+            <div class="slide" id="slide-7">
+                <div class="slide-header">
+                    <h1>Kromatin Çeşitleri</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="content-with-image">
+                        <div class="content-text">
+                            <div class="chromatin-types">
+                                <div class="chromatin-type euchromatin" onclick="highlightChromatin('euchromatin')">
+                                    <h3>Eukromatin</h3>
+                                    <ul>
+                                        <li>Gevşek paketlenmiş</li>
+                                        <li>Transkripsiyon açısından aktif</li>
+                                        <li>Açık renk</li>
+                                    </ul>
+                                </div>
+                                <div class="chromatin-type heterochromatin" onclick="highlightChromatin('heterochromatin')">
+                                    <h3>Heterokromatin</h3>
+                                    <ul>
+                                        <li>Sıkı paketlenmiş</li>
+                                        <li>Transkripsiyon açısından inaktif</li>
+                                        <li>Koyu renk</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="chromatin-note">
+                                <p><strong>Not:</strong> Kromatin durumu transkripsiyon aktivitesi ile ilişkilidir ve hücre döngüsüne bağlı olarak değişebilir.</p>
+                            </div>
+                        </div>
+                        <div class="content-image">
+                            <img src="https://i2.wp.com/cms.jackwestin.com/wp-content/uploads/2020/03/Euchromatin-and-Heterochromatin.jpg?resize=1025%2C773&ssl=1" alt="Eukromatin ve Heterokromatin" class="slide-image">
+                            <p class="image-caption">Kromatin çeşitleri ve kromozom yapısı</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Kromozom Yapısı -->
+            <div class="slide" id="slide-8">
+                <div class="slide-header">
+                    <h1>Kromozom Yapısı</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="chromosome-structure">
+                        <div class="chromosome-parts">
+                            <div class="part-item" onclick="highlightPart('telomeres')">
+                                <h3>Telomerler</h3>
+                                <p>Kromozom uçlarını korur</p>
+                            </div>
+                            <div class="part-item" onclick="highlightPart('centromeres')">
+                                <h3>Centromerler</h3>
+                                <p>Mitoz sırasında bağlanma</p>
+                            </div>
+                            <div class="part-item" onclick="highlightPart('origins')">
+                                <h3>Replikasyon Başlangıç Noktaları</h3>
+                                <p>DNA çoğaltımının başladığı yerler</p>
+                            </div>
+                            <div class="part-item" onclick="highlightPart('arms')">
+                                <h3>Kromozom Kolları</h3>
+                                <p>p kolu (kısa) ve q kolu (uzun)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Genomun Bilgisel Organizasyonu -->
+            <div class="slide" id="slide-9">
+                <div class="slide-header">
+                    <h1>Genomun Bilgisel Organizasyonu</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="content-with-chart">
+                        <div class="organization-info">
+                            <div class="ploidy-info">
+                                <h3>Kromozom Organizasyonu:</h3>
+                                <div class="ploidy-grid">
+                                    <div class="ploidy-item">
+                                        <h4>Haploid (n)</h4>
+                                        <p>23 kromozom, tek kopya</p>
+                                    </div>
+                                    <div class="ploidy-item">
+                                        <h4>Diploid (2n)</h4>
+                                        <p>46 kromozom, çift kopya</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="gene-info">
+                                <h3>Gen Çeşitleri:</h3>
+                                <ul>
+                                    <li><strong>Tek kopya genler:</strong> Protein kodlayan genler</li>
+                                    <li><strong>Tekrarlayan diziler:</strong> Genomun %50'si</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="chart-section">
+                            <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/2da854a8ab04f8afb52e29d198988872/f2654cbb-42c4-44ba-8aa3-bfcf7e7e2916/2c7418fc.png" alt="Gen dağılımı" class="slide-image">
+                            <p class="image-caption">İnsan genomundaki genlerin fonksiyonel dağılımı</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: Tekrarlayan Diziler -->
+            <div class="slide" id="slide-10">
+                <div class="slide-header">
+                    <h1>Tekrarlayan Diziler</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="repeat-sequences">
+                        <div class="sequence-types">
+                            <div class="sequence-type" onclick="expandSequence('satellite')">
+                                <h3>Satellit DNA</h3>
+                                <p>Tandem tekrarlar</p>
+                                <div class="sequence-details hidden" id="satellite-details">
+                                    <p>Aynı dizinin art arda tekrarlanması. Kromozom yapısında önemli rol oynar.</p>
+                                </div>
+                            </div>
+                            <div class="sequence-type" onclick="expandSequence('lines')">
+                                <h3>LINES</h3>
+                                <p>Uzun serpiştirilmiş elemanlar</p>
+                                <div class="sequence-details hidden" id="lines-details">
+                                    <p>Long Interspersed Nuclear Elements. Genom boyunca dağılmış uzun tekrarlayan diziler.</p>
+                                </div>
+                            </div>
+                            <div class="sequence-type" onclick="expandSequence('sines')">
+                                <h3>SINES</h3>
+                                <p>Kısa serpiştirilmiş elemanlar</p>
+                                <div class="sequence-details hidden" id="sines-details">
+                                    <p>Short Interspersed Nuclear Elements. Genom boyunca dağılmış kısa tekrarlayan diziler.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sequence-importance">
+                            <h3>Önem:</h3>
+                            <p>Bu tekrarlayan diziler kromozom yapısı ve fonksiyonu için kritik öneme sahiptir.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 11: Farmakogenomik ve Genom -->
+            <div class="slide" id="slide-11">
+                <div class="slide-header">
+                    <h1>Farmakogenomik ve Genom</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="pharmacogenomics-overview">
+                        <div class="content-with-image">
+                            <div class="content-text">
+                                <div class="pharma-concept">
+                                    <h3>Genomik Varyasyonlar → İlaç Yanıtı</h3>
+                                    <ul>
+                                        <li><strong>CYP450 polimorfizmleri:</strong> İlaç metabolizması</li>
+                                        <li><strong>Taşıyıcı proteinler:</strong> İlaç emilimi</li>
+                                        <li><strong>Hedef reseptörler:</strong> İlaç etkinliği</li>
+                                    </ul>
+                                </div>
+                                <div class="clinical-example" onclick="showExample('clopidogrel')">
+                                    <h4>🔍 Klinik Örnek: CYP2C19*2 ve Klopidogrel</h4>
+                                    <p>CYP2C19*2 alleli taşıyıcıları klopidogrele yanıtsız</p>
+                                    <div class="example-details hidden" id="clopidogrel-details">
+                                        <p><strong>Problem:</strong> Zayıf metabolize edici (PM) hasta</p>
+                                        <p><strong>Çözüm:</strong> Prasugrel veya tikagrelor alternatifi</p>
+                                        <p><strong>Eczacı Rolü:</strong> Test sonucu yorumlama ve doz önerisi</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content-image">
+                                <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/ce893256063a11085953958971a25612/aac9f3a5-2de5-49fe-a788-902391de814d/fc042513.png" alt="Eczacılık Genom Akış Şeması" class="slide-image">
+                                <p class="image-caption">Eukariyotik genomik bilginin eczacılıktaki uygulamaları</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 12: Epigenetik ve İlaç Geliştirme -->
+            <div class="slide" id="slide-12">
+                <div class="slide-header">
+                    <h1>Epigenetik ve İlaç Geliştirme</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="epigenetic-drug-development">
+                        <div class="concept-explanation">
+                            <h3>Neden Epigenetik Hedefler?</h3>
+                            <div class="reason-grid">
+                                <div class="reason-item">
+                                    <h4>🔄 Reversibl Değişiklikler</h4>
+                                    <p>DNA dizisi değişmeden gen ekspresyonu kontrolü</p>
+                                </div>
+                                <div class="reason-item">
+                                    <h4>🎯 İlaç Hedefi</h4>
+                                    <p>Anormal epigenetik profiller → Hastalık</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="drug-targets">
+                            <h3>Ana Epigenetik İlaç Hedefleri:</h3>
+                            <div class="target-list">
+                                <div class="target-item" onclick="highlightTarget('dnmt')">
+                                    <h4>DNA Metiltransferazlar (DNMT)</h4>
+                                    <p>DNA hipometilasyon → TSG aktivasyonu</p>
+                                </div>
+                                <div class="target-item" onclick="highlightTarget('hdac')">
+                                    <h4>Histon Deasetilazlar (HDAC)</h4>
+                                    <p>Histon hiperasetilasyonu → Gen aktivasyonu</p>
+                                </div>
+                                <div class="target-item" onclick="highlightTarget('reader')">
+                                    <h4>Epigenetik Okuyucular</h4>
+                                    <p>BRD4, EZH2 gibi hedefler</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 13: DNA Metilasyonu ve İlaçlar -->
+            <div class="slide" id="slide-13">
+                <div class="slide-header">
+                    <h1>DNA Metilasyonu ve İlaçlar</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="dnmt-inhibitors">
+                        <div class="drug-overview">
+                            <h3>DNA Metiltransferaz İnhibitörleri (DNMTi)</h3>
+                            <p><strong>Mekanizma:</strong> DNA hipometilasyon → Tümör süpresör gen ekspresyonu</p>
+                        </div>
+                        <div class="approved-drugs">
+                            <h3>FDA Onaylı DNMTi İlaçları:</h3>
+                            <div class="drug-grid">
+                                <div class="drug-card" onclick="showDrugDetails('azacitidine')">
+                                    <h4>💊 Azasitidin (Vidaza)</h4>
+                                    <p><strong>FDA:</strong> 2004</p>
+                                    <p><strong>Endikasyon:</strong> Miyelodisplastik sendrom (MDS)</p>
+                                    <div class="drug-details hidden" id="azacitidine-details">
+                                        <p><strong>Doz:</strong> 75 mg/m²/gün, 7 gün subkutan</p>
+                                        <p><strong>Yan etkiler:</strong> Miyelosüpresyon, bulantı</p>
+                                        <p><strong>İzlem:</strong> Tam kan sayımı, böbrek/karaciğer fonksiyonları</p>
+                                    </div>
+                                </div>
+                                <div class="drug-card" onclick="showDrugDetails('decitabine')">
+                                    <h4>💊 Desiatabin (Dacogen)</h4>
+                                    <p><strong>FDA:</strong> 2006</p>
+                                    <p><strong>Endikasyon:</strong> MDS</p>
+                                    <div class="drug-details hidden" id="decitabine-details">
+                                        <p><strong>Doz:</strong> 15 mg/m²/4 saat IV, 3 gün</p>
+                                        <p><strong>Özellik:</strong> DNMT1 seçici inhibisyon</p>
+                                        <p><strong>Kombinasyon:</strong> Kemoterapötiklerle sinerjistik</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="clinical-monitoring">
+                            <h3>🔬 Eczacı İçin Klinik İzlem:</h3>
+                            <ul>
+                                <li>Hematolojik toksisite takibi</li>
+                                <li>İlaç etkileşimi kontrolü</li>
+                                <li>Hasta eğitimi ve yan etki yönetimi</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 14: Histon Modifikasyonları ve Tedavi -->
+            <div class="slide" id="slide-14">
+                <div class="slide-header">
+                    <h1>Histon Modifikasyonları ve Tedavi</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="hdac-inhibitors">
+                        <div class="hdac-overview">
+                            <h3>HDAC İnhibitörleri</h3>
+                            <p><strong>Mekanizma:</strong> Histon hiperasetilasyonu → Gen aktivasyonu → Apoptoz</p>
+                        </div>
+                        <div class="approved-hdaci">
+                            <h3>FDA Onaylı HDAC İnhibitörleri:</h3>
+                            <div class="hdaci-grid">
+                                <div class="hdaci-card" onclick="showHdacDetails('vorinostat')">
+                                    <h4>💊 Vorinostat (Zolinza)</h4>
+                                    <p><strong>FDA:</strong> 2006 | <strong>Tür:</strong> Pan-HDAC</p>
+                                    <p><strong>Endikasyon:</strong> Kutanöz T-hücreli lenfoma</p>
+                                    <div class="hdac-details hidden" id="vorinostat-details">
+                                        <p><strong>Doz:</strong> 400 mg/gün PO</p>
+                                        <p><strong>Yan etkiler:</strong> Diyare, yorgunluk, trombositopeni</p>
+                                    </div>
+                                </div>
+                                <div class="hdaci-card" onclick="showHdacDetails('romidepsin')">
+                                    <h4>💊 Romidepsin (Istodax)</h4>
+                                    <p><strong>FDA:</strong> 2009 | <strong>Tür:</strong> Sınıf I seçici</p>
+                                    <p><strong>Endikasyon:</strong> Periferik T-hücreli lenfoma</p>
+                                    <div class="hdac-details hidden" id="romidepsin-details">
+                                        <p><strong>Doz:</strong> 14 mg/m² IV, 1,3,8,15. günler</p>
+                                        <p><strong>Özellik:</strong> Daha seçici, daha az toksisite</p>
+                                    </div>
+                                </div>
+                                <div class="hdaci-card" onclick="showHdacDetails('panobinostat')">
+                                    <h4>💊 Panobinostat (Farydak)</h4>
+                                    <p><strong>FDA:</strong> 2015 | <strong>Tür:</strong> Pan-HDAC</p>
+                                    <p><strong>Endikasyon:</strong> Multipl miyelom</p>
+                                    <div class="hdac-details hidden" id="panobinostat-details">
+                                        <p><strong>Kombinasyon:</strong> Bortezomib + Deksametazon</p>
+                                        <p><strong>Doz:</strong> 20 mg PO, haftanın 3 günü</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 15: Kromatin Hedefli Tedaviler -->
+            <div class="slide" id="slide-15">
+                <div class="slide-header">
+                    <h1>Kromatin Hedefli Tedaviler</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="chromatin-therapy">
+                        <div class="therapy-concept">
+                            <h3>Kromatin Yapısı İlaç Hedefi Olarak</h3>
+                            <div class="concept-points">
+                                <div class="point-item">
+                                    <h4>🎯 Transkripsiyonel Plastisite</h4>
+                                    <p>Kromatin yapısı gen ekspresyonunu kontrol eder</p>
+                                </div>
+                                <div class="point-item">
+                                    <h4>🚪 İlaç Direnci</h4>
+                                    <p>Kapatık kromatin → İlaç direnci</p>
+                                </div>
+                                <div class="point-item">
+                                    <h4>🔄 Reversibilite</h4>
+                                    <p>Epigenetik değişiklikler geri çevrilebilir</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="combination-strategies">
+                            <h3>Kombinasyon Stratejileri:</h3>
+                            <div class="strategy-list">
+                                <div class="strategy-item" onclick="showStrategy('priming')">
+                                    <h4>📈 Epigenetik Primer + Kemoterapi</h4>
+                                    <p>Kromatin açılması → Kemoterapiye duyarlılık</p>
+                                    <div class="strategy-details hidden" id="priming-details">
+                                        <p><strong>Örnek:</strong> Azasitidin + Karboplatin</p>
+                                        <p><strong>Sonuç:</strong> Direncin aşılması</p>
+                                    </div>
+                                </div>
+                                <div class="strategy-item" onclick="showStrategy('dual-targeting')">
+                                    <h4>🎯 Çift Hedefleme</h4>
+                                    <p>DNMT + HDAC inhibitörleri kombinasyonu</p>
+                                    <div class="strategy-details hidden" id="dual-targeting-details">
+                                        <p><strong>Örnek:</strong> Desiatabin + Vorinostat</p>
+                                        <p><strong>Sinerjizm:</strong> Additive etki</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 16: Farmakogenomik Testler -->
+            <div class="slide" id="slide-16">
+                <div class="slide-header">
+                    <h1>Farmakogenomik Testler</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="pgx-testing">
+                        <div class="test-overview">
+                            <h3>Klinik Pratikte Kullanılan Testler:</h3>
+                        </div>
+                        <div class="test-grid">
+                            <div class="test-card" onclick="showTestDetails('cyp2c19')">
+                                <h4>🧬 CYP2C19 Genotipleme</h4>
+                                <p><strong>İlaç:</strong> Klopidogrel, PPI</p>
+                                <p><strong>Varyantlar:</strong> *2, *3, *17</p>
+                                <div class="test-details hidden" id="cyp2c19-details">
+                                    <p><strong>PM (Zayıf metabolize edici):</strong> *2/*2, *2/*3</p>
+                                    <p><strong>Tavsiye:</strong> Prasugrel veya Tikagrelor</p>
+                                    <p><strong>Eczacı Rolü:</strong> Doz ayarlama, alternatif seçim</p>
+                                </div>
+                            </div>
+                            <div class="test-card" onclick="showTestDetails('cyp2d6')">
+                                <h4>🧬 CYP2D6 Genotipleme</h4>
+                                <p><strong>İlaç:</strong> Kodein, Tamoksifen</p>
+                                <p><strong>Fenotip:</strong> PM, IM, EM, UM</p>
+                                <div class="test-details hidden" id="cyp2d6-details">
+                                    <p><strong>Kodein (PM):</strong> Etkisiz, morfin kullan</p>
+                                    <p><strong>Tamoksifen (PM):</strong> Azalmış etkinlik</p>
+                                    <p><strong>Eczacı İzlem:</strong> Terapatik yanıt takibi</p>
+                                </div>
+                            </div>
+                            <div class="test-card" onclick="showTestDetails('vkorc1')">
+                                <h4>🧬 VKORC1 Polimorfizmi</h4>
+                                <p><strong>İlaç:</strong> Warfarin</p>
+                                <p><strong>Genotip:</strong> AA, AG, GG</p>
+                                <div class="test-details hidden" id="vkorc1-details">
+                                    <p><strong>AA genotip:</strong> Düşük doz (1-2 mg/gün)</p>
+                                    <p><strong>GG genotip:</strong> Yüksek doz (5-7 mg/gün)</p>
+                                    <p><strong>Eczacı Rolü:</strong> INR izlemi, doz optimizasyonu</p>
+                                </div>
+                            </div>
+                            <div class="test-card" onclick="showTestDetails('hla')">
+                                <h4>🧬 HLA-B*5701 Testi</h4>
+                                <p><strong>İlaç:</strong> Abasavir</p>
+                                <p><strong>Risk:</strong> Hipersensitivite reaksiyonu</p>
+                                <div class="test-details hidden" id="hla-details">
+                                    <p><strong>Pozitif Test:</strong> Abasavir kontrendike</p>
+                                    <p><strong>Alternatif:</strong> Diğer NRTI kombinasyonları</p>
+                                    <p><strong>Acil Durum:</strong> Stevens-Johnson sendromu riski</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 17: Klinik Uygulamalar -->
+            <div class="slide" id="slide-17">
+                <div class="slide-header">
+                    <h1>Klinik Uygulamalar</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="clinical-applications">
+                        <div class="application-areas">
+                            <h3>Eczacılıkta Genomik Uygulama Alanları:</h3>
+                            <div class="area-grid">
+                                <div class="area-item" onclick="expandArea('consultation')">
+                                    <h4>💬 Hasta Danışmanlığı</h4>
+                                    <p>Genomik test sonuçlarını yorumlama</p>
+                                    <div class="area-details hidden" id="consultation-details">
+                                        <ul>
+                                            <li>Test öncesi bilgilendirme</li>
+                                            <li>Sonuç yorumlama ve açıklama</li>
+                                            <li>Yaşam tarzı önerileri</li>
+                                            <li>Genetik danışmanlık merkezi yönlendirme</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="area-item" onclick="expandArea('drug-selection')">
+                                    <h4>💊 İlaç Seçimi</h4>
+                                    <p>İlaç-gen etkileşimi tahmini</p>
+                                    <div class="area-details hidden" id="drug-selection-details">
+                                        <ul>
+                                            <li>Farmakogenetik kılavuzlara uyum</li>
+                                            <li>Alternatif ilaç önerileri</li>
+                                            <li>Etkileşim database kontrolü</li>
+                                            <li>Klinik karar destek sistemleri</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="area-item" onclick="expandArea('monitoring')">
+                                    <h4>🔍 İzlem &amp; Takip</h4>
+                                    <p>Tedavi etkinliği ve yan etki izlemi</p>
+                                    <div class="area-details hidden" id="monitoring-details">
+                                        <ul>
+                                            <li>Terapatik ilaç izlemi (TDM)</li>
+                                            <li>Yan etki erken tespiti</li>
+                                            <li>Dozaj ayarlama önerileri</li>
+                                            <li>Hasta uyumu değerlendirmesi</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="area-item" onclick="expandArea('education')">
+                                    <h4>🎓 Hasta Eğitimi</h4>
+                                    <p>Genomik bilgi paylaşımı</p>
+                                    <div class="area-details hidden" id="education-details">
+                                        <ul>
+                                            <li>Genetik test sonuçlarının anlamı</li>
+                                            <li>Yaşam boyu relevans</li>
+                                            <li>Aile üyeleri için önem</li>
+                                            <li>Gizlilik ve etik konular</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 18: Kombinasyon Tedavileri -->
+            <div class="slide" id="slide-18">
+                <div class="slide-header">
+                    <h1>Kombinasyon Tedavileri</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="combination-therapies">
+                        <div class="combination-rationale">
+                            <h3>Kombinasyon Tedavilerinin Rasyoneli:</h3>
+                            <div class="rationale-points">
+                                <div class="point">
+                                    <h4>🎯 Sinerjistik Etki</h4>
+                                    <p>Epigenetik ilaçlar + Kemoterapötikler</p>
+                                </div>
+                                <div class="point">
+                                    <h4>🚪 Direnci Aşma</h4>
+                                    <p>Kapalı kromatin → Açık kromatin → Duyarlılık</p>
+                                </div>
+                                <div class="point">
+                                    <h4>📉 Yan Etki Azaltma</h4>
+                                    <p>Düşük doz kombinasyonlar</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="combination-examples">
+                            <h3>Klinik Kombinasyon Örnekleri:</h3>
+                            <div class="example-grid">
+                                <div class="combo-card" onclick="showComboDetails('hdac-chemo')">
+                                    <h4>HDAC İnhibitörleri + Kemoterapötikler</h4>
+                                    <p><strong>Örnek:</strong> Vorinostat + Paklitaksel</p>
+                                    <div class="combo-details hidden" id="hdac-chemo-details">
+                                        <p><strong>Mekanizma:</strong> Kromatin açılması → DNA hasarına duyarlılık</p>
+                                        <p><strong>Sonuç:</strong> %30-40 artmış yanıt oranı</p>
+                                        <p><strong>Eczacı Rolü:</strong> Sekansiyel dozlama önemli</p>
+                                    </div>
+                                </div>
+                                <div class="combo-card" onclick="showComboDetails('dnmt-hdac')">
+                                    <h4>DNMT İnhibitörleri + HDAC İnhibitörleri</h4>
+                                    <p><strong>Örnek:</strong> Azasitidin + Vorinostat</p>
+                                    <div class="combo-details hidden" id="dnmt-hdac-details">
+                                        <p><strong>Sinerjizm:</strong> DNA demetilasyon + Histon asetilasyon</p>
+                                        <p><strong>Sonuç:</strong> Güçlü gen reaktivasyonu</p>
+                                        <p><strong>Dikkat:</strong> Artmış hematolojik toksisite</p>
+                                    </div>
+                                </div>
+                                <div class="combo-card" onclick="showComboDetails('targeted-combo')">
+                                    <h4>Hedefli Tedavi + Epigenetik</h4>
+                                    <p><strong>Örnek:</strong> Trastuzumab + HDAC inhibitörü</p>
+                                    <div class="combo-details hidden" id="targeted-combo-details">
+                                        <p><strong>Rasyonel:</strong> HER2 direncini aşma</p>
+                                        <p><strong>Mekanizma:</strong> Epigenetik silencing reversali</p>
+                                        <p><strong>Potansiyel:</strong> Dirençli hastalarda etkinlik</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 19: Gelecek Perspektifler -->
+            <div class="slide" id="slide-19">
+                <div class="slide-header">
+                    <h1>Gelecek Perspektifler</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="future-perspectives">
+                        <div class="emerging-targets">
+                            <h3>🎆 Gelişmekte Olan Hedefler:</h3>
+                            <div class="target-grid">
+                                <div class="future-target">
+                                    <h4>BRD4 İnhibitörleri</h4>
+                                    <p>Bromodomain reader proteinleri</p>
+                                </div>
+                                <div class="future-target">
+                                    <h4>EZH2 İnhibitörleri</h4>
+                                    <p>Histon metiltransferaz hedefleme</p>
+                                </div>
+                                <div class="future-target">
+                                    <h4>IDH Mutüasyon İnhibitörleri</h4>
+                                    <p>Onkometabolit hedefleme</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="innovation-areas">
+                            <h3>🔍 İnovasyon Alanları:</h3>
+                            <div class="innovation-list">
+                                <div class="innovation-item" onclick="expandInnovation('biomarkers')">
+                                    <h4>🧬 Biyobelirteç Geliştirme</h4>
+                                    <p>Prediktif ve prognostik belirteçler</p>
+                                    <div class="innovation-details hidden" id="biomarkers-details">
+                                        <ul>
+                                            <li>Epigenomik signature'lar</li>
+                                            <li>Liquid biopsy uygulamaları</li>
+                                            <li>Multi-omik entegrasyon</li>
+                                            <li>AI destekli analiz</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="innovation-item" onclick="expandInnovation('delivery')">
+                                    <h4>🚀 Nanomedikal Formülasyonlar</h4>
+                                    <p>Hedefli ilaç taşıyıcı sistemler</p>
+                                    <div class="innovation-details hidden" id="delivery-details">
+                                        <ul>
+                                            <li>Liposomal formülasyonlar</li>
+                                            <li>Polimerik nanopartikuller</li>
+                                            <li>Tümör hedefli taşıyıcılar</li>
+                                            <li>Hücre içi hedefleme</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="innovation-item" onclick="expandInnovation('personalized')">
+                                    <h4>👥 Kişiselleştirilmiş Tedavi</h4>
+                                    <p>Precision epigenomics</p>
+                                    <div class="innovation-details hidden" id="personalized-details">
+                                        <ul>
+                                            <li>Hasta-spesifik epigenomik profil</li>
+                                            <li>Organ-on-chip teknolojileri</li>
+                                            <li>CRISPR epigenome editing</li>
+                                            <li>Digital therapeutics</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 20: Eczacı Rolü ve Sorumluluklar -->
+            <div class="slide" id="slide-20">
+                <div class="slide-header">
+                    <h1>Eczacı Rolü ve Sorumluluklar</h1>
+                </div>
+                <div class="slide-content">
+                    <div class="pharmacist-role">
+                        <div class="role-overview">
+                            <h3>👩‍⚕️ Eczacının Precision Medicine'deki Yeri:</h3>
+                            <p class="role-description">Eczacılar, genomik bilgiyi klinik uygulamaya dönüştüren anahtar sağlık profesyonelleridir.</p>
+                        </div>
+                        <div class="responsibilities">
+                            <h3>Temel Sorumluluklar:</h3>
+                            <div class="responsibility-grid">
+                                <div class="responsibility-card">
+                                    <h4>🧬 Farmakogenomik Danışmanlığı</h4>
+                                    <ul>
+                                        <li>Test önerisi ve yorumlama</li>
+                                        <li>Genomik test sonuç raporlama</li>
+                                        <li>Klinik kılavuzlara uyum</li>
+                                        <li>Multidisipliner ekip işbirliği</li>
+                                    </ul>
+                                </div>
+                                <div class="responsibility-card">
+                                    <h4>💊 Doz Optimizasyonu</h4>
+                                    <ul>
+                                        <li>Genomik-tabanlı doz ayarlama</li>
+                                        <li>Algoritma ve kılavuz kullanımı</li>
+                                        <li>Terapatik ilaç izlemi entegrasyonu</li>
+                                        <li>Bireysel hasta faktörlerini değerlendirme</li>
+                                    </ul>
+                                </div>
+                                <div class="responsibility-card">
+                                    <h4>🚑 Güvenlik İzlemi</h4>
+                                    <ul>
+                                        <li>Genomik-predispoze yan etki tespiti</li>
+                                        <li>Erken uyarı sistemi yönetimi</li>
+                                        <li>Advers olay raporlama</li>
+                                        <li>Risk azaltma stratejileri</li>
+                                    </ul>
+                                </div>
+                                <div class="responsibility-card">
+                                    <h4>🎓 Eğitim &amp; Danışmanlık</h4>
+                                    <ul>
+                                        <li>Hasta genomik okur yazarlığı</li>
+                                        <li>Sağlık çalışanları eğitimi</li>
+                                        <li>Toplum bilinc lendirilmesi</li>
+                                        <li>Etik konularda rehberlik</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="future-pharmacist">
+                            <h3>🚀 Geleceğin Eczacısı:</h3>
+                            <div class="future-skills">
+                                <div class="skill-category">
+                                    <h4>Teknik Beceriler</h4>
+                                    <ul>
+                                        <li>Genomik veri analizi</li>
+                                        <li>Biyoinformatik araçlar</li>
+                                        <li>AI/ML uygulamaları</li>
+                                        <li>Digital health platformları</li>
+                                    </ul>
+                                </div>
+                                <div class="skill-category">
+                                    <h4>Klinik Yeterlilikler</h4>
+                                    <ul>
+                                        <li>Multi-omik veri entegrasyonu</li>
+                                        <li>Precision dosing</li>
+                                        <li>Outcomes araştırması</li>
+                                        <li>Real-world evidence</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="completion-message">
+                            <h3>🎆 Tebrikler!</h3>
+                            <p><strong>Eukariyotik Genom ve Eczacılık Perspektifi</strong> dersini başarıyla tamamladınız.</p>
+                            <p>Artık genomik bilgiyi eczacılık pratikte nasıl kullanabileceğinizi biliyorsunuz!</p>
+                            <button class="btn btn--primary" onclick="restartPresentation()">Dersi Tekrarla</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <div class="slide-controls">
+                <button class="btn btn--outline" id="prev-btn" onclick="previousSlide()">← Önceki</button>
+                <span class="slide-counter">
+                    <span id="current-slide">1</span> / <span id="total-slides">20</span>
+                </span>
+                <button class="btn btn--primary" id="next-btn" onclick="nextSlide()">Sonraki →</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
